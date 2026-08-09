@@ -1,0 +1,230 @@
+/* FysioFlow — rustig/medisch/actief design system voor een fysiotherapiepraktijk.
+   Bewust een ander palet/typografie dan de hz-componentenbibliotheek en dan de
+   warme boetiek-stijl van BoekPro/MenuKaart: zachtblauw/mintgroen, "kalm + actief". */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --fy-mint: #0d9488;
+  --fy-mint-dark: #0f766e;
+  --fy-mint-soft: #ccfbf1;
+  --fy-sky: #0ea5e9;
+  --fy-sky-dark: #0284c7;
+  --fy-sky-soft: #e0f2fe;
+  --fy-leaf: #22c55e;
+  --fy-leaf-soft: #dcfce7;
+  --fy-coral: #fb7c6b;
+  --fy-coral-dark: #f15c48;
+  --fy-amber: #f59e0b;
+  --fy-amber-soft: #fef3c7;
+  --fy-red: #ef4444;
+  --fy-red-soft: #fee2e2;
+  --fy-ink: #16302c;
+  --fy-ink-soft: #5b746f;
+  --fy-bg: #f4faf9;
+  --fy-white: #ffffff;
+  --fy-border: #dbece7;
+  --fy-shadow: 0 2px 12px rgba(15,55,50,.07);
+  --fy-shadow-lg: 0 16px 40px rgba(15,55,50,.14);
+  --fy-radius: 1rem;
+  --fy-radius-sm: .6rem;
+}
+:root[data-theme="dark"] {
+  --fy-bg: #0f1e1c;
+  --fy-white: #16302c;
+  --fy-ink: #ecfdf5;
+  --fy-ink-soft: #9db8b3;
+  --fy-border: #234641;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fy-bg);
+  color: var(--fy-ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.6;
+}
+h1, h2, h3, .fy-heading {
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--fy-ink);
+}
+a { color: inherit; }
+
+/* ==================== Publieke aanvraagpagina ==================== */
+.fy-public-hero {
+  background: linear-gradient(160deg, var(--fy-mint) 0%, var(--fy-mint-dark) 100%);
+  color: #f0fdfa;
+  padding: 3.5rem 1.5rem 5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.fy-public-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,255,255,.12) 0, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(255,255,255,.10) 0, transparent 45%);
+}
+.fy-public-hero h1 { color: #fff; font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 .5rem; position: relative; }
+.fy-public-hero p { color: #d3f7f0; max-width: 48ch; margin: 0 auto; position: relative; font-size: 1.05rem; }
+.fy-logo-badge {
+  display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.16);
+  padding: .4rem .9rem; border-radius: 999px; font-size: .82rem; font-weight: 600; margin-bottom: 1.25rem;
+  position: relative; backdrop-filter: blur(6px);
+}
+.fy-public-shell { max-width: 640px; margin: -3rem auto 3rem; padding: 0 1.25rem; position: relative; }
+.fy-panel {
+  background: var(--fy-white); border-radius: var(--fy-radius); box-shadow: var(--fy-shadow-lg);
+  padding: 1.75rem; border: 1px solid var(--fy-border);
+}
+.fy-confirm-card { text-align: center; padding: 2rem 1rem; }
+.fy-confirm-icon {
+  width: 72px; height: 72px; border-radius: 50%; background: var(--fy-leaf-soft); color: #15803d;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem;
+}
+
+/* ==================== Formulieren ==================== */
+.fy-field { margin-bottom: 1rem; }
+.fy-field label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .35rem; color: var(--fy-ink-soft); }
+.fy-field input, .fy-field textarea, .fy-field select {
+  width: 100%; padding: .7rem .9rem; border: 2px solid var(--fy-border); border-radius: var(--fy-radius-sm);
+  font-family: inherit; font-size: .95rem; background: var(--fy-white); color: var(--fy-ink);
+}
+.fy-field input:focus, .fy-field textarea:focus, .fy-field select:focus { outline: none; border-color: var(--fy-mint); }
+.fy-field-hint { font-size: .78rem; color: var(--fy-ink-soft); margin-top: .3rem; }
+.fy-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 1rem; }
+.fy-form-grid .fy-field--full { grid-column: 1 / -1; }
+@media (max-width: 640px) { .fy-form-grid { grid-template-columns: 1fr; } }
+
+/* ==================== Knoppen ==================== */
+.fy-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .65rem 1.3rem; border-radius: 999px; font-weight: 600; font-size: .9rem;
+  cursor: pointer; border: none; transition: .15s; text-decoration: none;
+}
+.fy-btn--primary { background: var(--fy-mint); color: #fff; }
+.fy-btn--primary:hover { background: var(--fy-mint-dark); }
+.fy-btn--primary:disabled { opacity: .4; cursor: not-allowed; }
+.fy-btn--sky { background: var(--fy-sky); color: #fff; }
+.fy-btn--sky:hover { background: var(--fy-sky-dark); }
+.fy-btn--ghost { background: transparent; color: var(--fy-ink-soft); border: 2px solid var(--fy-border); }
+.fy-btn--ghost:hover { background: var(--fy-bg); }
+.fy-btn--danger { background: var(--fy-red); color: #fff; }
+.fy-btn--danger:hover { background: #dc2626; }
+.fy-btn--sm { padding: .4rem .9rem; font-size: .8rem; }
+
+/* ==================== Admin-omgeving ==================== */
+.fy-app-shell { display: flex; min-height: 100vh; }
+.fy-app-sidebar {
+  width: 240px; background: var(--fy-white); border-right: 1px solid var(--fy-border);
+  padding: 1.5rem 1rem; flex-shrink: 0;
+}
+.fy-brand { display: flex; align-items: center; gap: .6rem; font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.15rem; margin-bottom: 2rem; padding: 0 .5rem; }
+.fy-brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--fy-mint); color: #fff; display: flex; align-items: center; justify-content: center; }
+.fy-nav-item {
+  display: flex; align-items: center; gap: .7rem; padding: .65rem .8rem; border-radius: var(--fy-radius-sm);
+  color: var(--fy-ink-soft); text-decoration: none; font-size: .9rem; font-weight: 500; margin-bottom: .2rem;
+}
+.fy-nav-item:hover { background: var(--fy-bg); color: var(--fy-ink); }
+.fy-nav-item.fy-is-active { background: var(--fy-mint); color: #fff; }
+.fy-app-main { flex: 1; padding: 2rem 2.5rem; max-width: 1280px; }
+.fy-app-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.75rem; }
+
+/* ==================== Dashboard ==================== */
+.fy-welcome-banner {
+  border-radius: 1.25rem; padding: 1.5rem 2rem; margin-bottom: 1.5rem; color: #fff; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--fy-ink) 0%, #0b1f1c 100%);
+}
+.fy-welcome-banner::before {
+  content: ""; position: absolute; top: -60%; right: -8%; width: 380px; height: 380px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(13,148,136,.35), transparent 70%);
+  pointer-events: none;
+}
+.fy-welcome-banner__content { position: relative; z-index: 1; }
+.fy-welcome-banner h1 { color: #fff; font-size: 1.3rem; margin: 0 0 .2rem; }
+.fy-welcome-banner p { color: rgba(255,255,255,.65); font-size: .85rem; margin: 0; }
+.fy-welcome-banner__stat { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: .85rem; padding: .7rem 1.25rem; text-align: right; }
+.fy-welcome-banner__stat p:first-child { color: rgba(255,255,255,.55); font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; margin: 0; }
+.fy-welcome-banner__stat p:last-child { font-size: 1.35rem; font-weight: 700; margin: .1rem 0 0; }
+
+.fy-stat-card { background: var(--fy-white); border: 1px solid var(--fy-border); border-radius: var(--fy-radius); padding: 1.25rem; box-shadow: var(--fy-shadow); }
+.fy-stat-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: .75rem; }
+.fy-stat-icon--mint { background: var(--fy-mint-soft); color: var(--fy-mint-dark); }
+.fy-stat-icon--sky { background: var(--fy-sky-soft); color: var(--fy-sky-dark); }
+.fy-stat-icon--red { background: var(--fy-red-soft); color: #b91c1c; }
+.fy-stat-icon--amber { background: var(--fy-amber-soft); color: #b45309; }
+.fy-stat-card .fy-stat-value { font-family: 'Sora', sans-serif; font-size: 1.7rem; font-weight: 700; }
+.fy-stat-card .fy-stat-label { color: var(--fy-ink-soft); font-size: .82rem; }
+.fy-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+.fy-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
+.fy-chart-card canvas { max-height: 240px; }
+
+/* ==================== Kaarten / oefeningen ==================== */
+.fy-exercise-card {
+  border: 1px solid var(--fy-border); border-radius: var(--fy-radius-sm); padding: 1rem;
+  background: var(--fy-white); transition: .15s;
+}
+.fy-exercise-card:hover { box-shadow: var(--fy-shadow); transform: translateY(-1px); }
+.fy-exercise-card__icon {
+  width: 38px; height: 38px; border-radius: 50%; background: var(--fy-mint-soft);
+  display: flex; align-items: center; justify-content: center; margin-bottom: .6rem; color: var(--fy-mint-dark);
+}
+.fy-exercise-card h4 { margin: 0 0 .25rem; font-size: .98rem; }
+.fy-exercise-card p { color: var(--fy-ink-soft); font-size: .84rem; margin: 0 0 .5rem; }
+.fy-exercise-card__meta { color: var(--fy-ink-soft); font-size: .78rem; font-weight: 600; }
+
+/* ==================== Agenda ==================== */
+.fy-agenda { display: grid; grid-template-columns: 60px 1fr; border: 1px solid var(--fy-border); border-radius: var(--fy-radius); overflow: hidden; background: var(--fy-white); }
+.fy-agenda-time { padding: .5rem; font-size: .75rem; color: var(--fy-ink-soft); border-top: 1px solid var(--fy-border); text-align: right; }
+.fy-agenda-slot { border-top: 1px solid var(--fy-border); min-height: 3rem; position: relative; padding: .25rem; }
+.fy-appt {
+  background: var(--fy-mint); color: #fff; border-radius: .5rem; padding: .4rem .6rem; font-size: .8rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,.1); display: block; margin-bottom: .25rem; text-decoration: none;
+}
+.fy-appt.fy-sky { background: var(--fy-sky); }
+.fy-appt.fy-amber { background: var(--fy-amber); color: #4a3418; }
+.fy-appt.fy-muted { background: var(--fy-ink-soft); }
+
+/* ==================== Tabellen & badges ==================== */
+.fy-table { width: 100%; border-collapse: collapse; background: var(--fy-white); border-radius: var(--fy-radius); overflow: hidden; box-shadow: var(--fy-shadow); }
+.fy-table th, .fy-table td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid var(--fy-border); font-size: .88rem; }
+.fy-table th { background: var(--fy-bg); font-weight: 600; color: var(--fy-ink-soft); font-size: .76rem; text-transform: uppercase; letter-spacing: .03em; }
+.fy-table tr:last-child td { border-bottom: none; }
+.fy-table tr:hover td { background: rgba(13,148,136,.03); }
+
+.fy-badge { display: inline-flex; align-items: center; gap: .3rem; padding: .22rem .7rem; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+.fy-badge--mint { background: var(--fy-mint-soft); color: var(--fy-mint-dark); }
+.fy-badge--sky { background: var(--fy-sky-soft); color: var(--fy-sky-dark); }
+.fy-badge--red { background: var(--fy-red-soft); color: #b91c1c; }
+.fy-badge--amber { background: var(--fy-amber-soft); color: #92400e; }
+.fy-badge--muted { background: var(--fy-bg); color: var(--fy-ink-soft); border: 1px solid var(--fy-border); }
+.fy-badge--demo { background: var(--fy-sky-soft); color: var(--fy-sky-dark); }
+
+/* ==================== Voortgangsgrafiek-context / behandelplan ==================== */
+.fy-progress-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+.fy-soep-block { border-left: 3px solid var(--fy-mint); padding: .25rem 0 .25rem 1rem; margin-bottom: .75rem; }
+.fy-soep-block h5 { margin: 0 0 .2rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--fy-ink-soft); }
+.fy-soep-block p { margin: 0; font-size: .9rem; }
+
+/* ==================== Utility ==================== */
+.fy-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+.fy-flex-between { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.fy-muted { color: var(--fy-ink-soft); }
+.fy-mb-0 { margin-bottom: 0; }
+.fy-flash { margin-bottom: 1.25rem; padding: .75rem 1rem; border-radius: var(--fy-radius-sm); font-size: .88rem; font-weight: 500; }
+.fy-flash--success { background: var(--fy-leaf-soft); color: #15803d; }
+.fy-flash--error { background: var(--fy-red-soft); color: #b91c1c; }
+
+@media (max-width: 780px) {
+  .fy-app-shell { flex-direction: column; }
+  .fy-app-sidebar { width: 100%; display: flex; align-items: center; gap: 1rem; padding: .9rem 1rem; overflow-x: auto; }
+  .fy-brand { margin-bottom: 0; }
+  .fy-nav-item { white-space: nowrap; margin-bottom: 0; }
+  .fy-app-main { padding: 1.25rem; }
+  .fy-agenda { grid-template-columns: 46px 1fr; }
+}
